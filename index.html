@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dominika Jaenel - Taniec Wspolczesny i Swiadomy Ruch</title>
+<meta name="description" content="Dominika Jaenel - taniec wspolczesny, swiadomy ruch. Zajecia grupowe, warsztaty i sesje indywidualne we Wroclawiu i Katowicach.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F8F3EC;
+    --rose: #E2BDB6;
+    --rose-light: #F0DDD9;
+    --violet: #BFB0CE;
+    --violet-light: #DDD5E8;
+    --dark: #2C2420;
+    --mid: #7A6E6A;
+    --white: #FDFAF7;
+    --border: rgba(44,36,32,0.1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 6%;
+    background: rgba(248,243,236,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.4s;
+  }
+  nav.scrolled { border-bottom-color: var(--border); }
+  .nav-name { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 500; letter-spacing: 1px; text-decoration: none; color: var(--dark); }
+  .nav-links { display: flex; gap: 36px; }
+  .nav-links a { font-size: 12px; font-weight: 400; letter-spacing: 2.5px; text-transform: uppercase; text-decoration: none; color: var(--mid); transition: color 0.3s; }
+  .nav-links a:hover { color: var(--dark); }
+  .nav-toggle { display: none; cursor: pointer; background: none; border: none; font-size: 22px; color: var(--dark); }
+
+  /* HERO */
+  .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 120px 6% 80px; gap: 60px; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: -200px; right: -200px; width: 600px; height: 600px; background: radial-gradient(circle, rgba(226,189,182,0.35) 0%, transparent 70%); pointer-events: none; }
+  .hero::after { content: ''; position: absolute; bottom: -100px; left: -100px; width: 400px; height: 400px; background: radial-gradient(circle, rgba(191,176,206,0.25) 0%, transparent 70%); pointer-events: none; }
+  .hero-text { position: relative; z-index: 1; }
+  .hero-eyebrow { font-size: 11px; font-weight: 400; letter-spacing: 4px; text-transform: uppercase; color: var(--mid); margin-bottom: 24px; display: flex; align-items: center; gap: 12px; }
+  .hero-eyebrow::before { content: ''; display: inline-block; width: 32px; height: 1px; background: var(--rose); }
+  .hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(52px, 6vw, 88px); font-weight: 300; line-height: 0.95; letter-spacing: -1px; margin-bottom: 32px; }
+  .hero-title em { font-style: italic; color: var(--mid); }
+  .hero-tagline { font-size: 16px; font-weight: 300; line-height: 1.75; color: var(--mid); max-width: 380px; margin-bottom: 48px; }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+
+  .btn-dark { display: inline-flex; align-items: center; gap: 10px; padding: 16px 36px; background: var(--dark); color: var(--white); text-decoration: none; border: none; cursor: pointer; font-family: 'Jost', sans-serif; font-size: 12px; font-weight: 400; letter-spacing: 2.5px; text-transform: uppercase; transition: background 0.3s; }
+  .btn-dark:hover { background: #4A3C38; }
+  .btn-outline { display: inline-flex; align-items: center; gap: 10px; padding: 15px 36px; background: transparent; color: var(--dark); text-decoration: none; border: 1px solid var(--dark); cursor: pointer; font-family: 'Jost', sans-serif; font-size: 12px; font-weight: 400; letter-spacing: 2.5px; text-transform: uppercase; transition: all 0.3s; }
+  .btn-outline:hover { background: var(--dark); color: var(--white); }
+
+  .hero-image { position: relative; z-index: 1; }
+  .hero-image-wrap { position: relative; aspect-ratio: 1 / 1.15; overflow: hidden; }
+  .hero-image-wrap::before { content: ''; position: absolute; inset: -12px -12px 12px 12px; border: 1px solid var(--rose); z-index: -1; }
+  .hero-image-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(0.9); }
+  .hero-badge { position: absolute; bottom: -20px; left: -20px; background: var(--white); border: 1px solid var(--border); padding: 16px 20px; font-family: 'Cormorant Garamond', serif; }
+  .hero-badge .num { font-size: 32px; font-weight: 300; line-height: 1; display: block; }
+  .hero-badge .label { font-size: 11px; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; color: var(--mid); }
+
+  /* SECTIONS */
+  section { padding: 100px 6%; }
+  .section-label { font-size: 10px; font-weight: 400; letter-spacing: 4px; text-transform: uppercase; color: var(--rose); margin-bottom: 16px; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(36px, 4vw, 56px); font-weight: 300; line-height: 1.1; margin-bottom: 48px; }
+
+  /* OFERTA */
+  .oferta { background: var(--white); }
+  .oferta-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 60px; }
+  .oferta-card { background: var(--cream); padding: 48px 36px; position: relative; overflow: hidden; transition: background 0.4s; }
+  .oferta-card:hover { background: var(--rose-light); }
+  .oferta-number { font-family: 'Cormorant Garamond', serif; font-size: 72px; font-weight: 300; color: var(--rose); opacity: 0.4; line-height: 1; margin-bottom: 24px; }
+  .oferta-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 400; margin-bottom: 16px; }
+  .oferta-card p { font-size: 14px; line-height: 1.8; color: var(--mid); font-weight: 300; }
+  .oferta-tag { display: inline-block; margin-top: 24px; font-size: 10px; font-weight: 400; letter-spacing: 2px; text-transform: uppercase; color: var(--mid); border-bottom: 1px solid var(--rose); padding-bottom: 4px; }
+
+  /* GRAFIK */
+  .grafik-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .grafik-item { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--border); }
+  .grafik-item:first-child { border-top: 1px solid var(--border); }
+  .grafik-day { font-size: 12px; font-weight: 400; letter-spacing: 2px; text-transform: uppercase; color: var(--mid); }
+  .grafik-time { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 300; }
+  .grafik-note { font-size: 12px; color: var(--mid); font-weight: 300; }
+
+  .sesje-box { background: var(--dark); color: var(--white); padding: 48px 40px; }
+  .sesje-box .section-label { color: var(--rose); }
+  .sesje-box h3 { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 300; margin-bottom: 20px; line-height: 1.1; }
+  .sesje-box p { font-size: 14px; line-height: 1.8; color: rgba(253,250,247,0.65); font-weight: 300; margin-bottom: 12px; }
+  .sesje-list { list-style: none; margin: 24px 0 36px; }
+  .sesje-list li { font-size: 13px; font-weight: 300; color: rgba(253,250,247,0.75); padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; gap: 10px; }
+  .sesje-list li::before { content: '-'; color: var(--rose); flex-shrink: 0; }
+  .sesje-cta { display: inline-flex; align-items: center; gap: 10px; padding: 14px 32px; border: 1px solid rgba(226,189,182,0.5); color: var(--rose); text-decoration: none; background: none; cursor: pointer; font-family: 'Jost', sans-serif; font-size: 11px; font-weight: 400; letter-spacing: 2.5px; text-transform: uppercase; transition: all 0.3s; }
+  .sesje-cta:hover { background: var(--rose); color: var(--dark); border-color: var(--rose); }
+
+  /* EVENT */
+  .event { background: var(--violet-light); }
+  .event-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .event-poster { position: relative; }
+  .event-poster img { width: 100%; display: block; box-shadow: 24px 24px 0 var(--rose); }
+  .event-date-badge { position: absolute; top: -16px; right: -16px; background: var(--dark); color: var(--white); padding: 20px; text-align: center; }
+  .event-date-badge .day { font-family: 'Cormorant Garamond', serif; font-size: 40px; font-weight: 300; display: block; line-height: 1; }
+  .event-date-badge .month { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--rose); }
+  .event-details h3 { font-family: 'Cormorant Garamond', serif; font-size: 42px; font-weight: 300; line-height: 1.05; margin-bottom: 24px; }
+  .event-details p { font-size: 14px; line-height: 1.8; color: var(--mid); font-weight: 300; margin-bottom: 20px; }
+  .event-lineup { list-style: none; margin: 28px 0; }
+  .event-lineup li { display: flex; align-items: baseline; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 13px; font-weight: 300; color: var(--mid); }
+  .event-lineup li:first-child { border-top: 1px solid var(--border); }
+  .event-lineup .time { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 300; color: var(--dark); flex-shrink: 0; }
+  .event-lineup .highlight { color: var(--dark); font-weight: 400; }
+  .event-prices { display: flex; gap: 16px; margin: 28px 0 36px; }
+  .price-card { flex: 1; padding: 20px; background: var(--white); text-align: center; }
+  .price-card .amount { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 300; display: block; }
+  .price-card .type { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--mid); }
+
+  /* O MNIE */
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .about-image img { width: 100%; display: block; filter: saturate(0.85); }
+  .about-text .lead { font-family: 'Cormorant Garamond', serif; font-size: clamp(20px, 2.5vw, 28px); font-weight: 300; font-style: italic; line-height: 1.5; color: var(--mid); margin-bottom: 32px; }
+  .about-text p { font-size: 15px; line-height: 1.85; font-weight: 300; color: var(--mid); margin-bottom: 16px; }
+  .about-placeholder { background: var(--rose-light); padding: 32px; margin-top: 32px; border-left: 2px solid var(--rose); }
+  .about-placeholder p { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--mid); margin: 0; }
+
+  /* CONTACT */
+  .contact { background: var(--dark); color: var(--white); text-align: center; padding: 120px 6%; }
+  .contact .section-label { color: var(--rose); }
+  .contact-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(44px, 6vw, 80px); font-weight: 300; line-height: 0.95; margin-bottom: 48px; }
+  .contact-title em { font-style: italic; color: var(--rose); }
+  .contact-locations { display: flex; justify-content: center; gap: 60px; margin: 60px 0; }
+  .contact-loc { text-align: center; }
+  .contact-loc .city { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 300; display: block; margin-bottom: 4px; }
+  .contact-loc .sublabel { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: rgba(253,250,247,0.4); }
+  .contact-social { display: flex; justify-content: center; gap: 40px; margin-top: 48px; }
+  .contact-social a { font-size: 11px; font-weight: 400; letter-spacing: 2.5px; text-transform: uppercase; text-decoration: none; color: rgba(253,250,247,0.5); transition: color 0.3s; }
+  .contact-social a:hover { color: var(--rose); }
+
+  /* FOOTER */
+  footer { padding: 20px 6%; display: flex; justify-content: space-between; align-items: center; background: var(--dark); border-top: 1px solid rgba(255,255,255,0.06); font-size: 11px; letter-spacing: 1px; color: rgba(253,250,247,0.25); }
+
+  /* MODAL */
+  .modal-overlay { position: fixed; inset: 0; z-index: 500; background: rgba(44,36,32,0.7); backdrop-filter: blur(6px); display: none; justify-content: center; align-items: center; padding: 20px; }
+  .modal-overlay.active { display: flex; }
+  .modal { background: var(--white); max-width: 480px; width: 100%; padding: 48px 40px; position: relative; animation: modalIn 0.35s ease; }
+  @keyframes modalIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .modal-close { position: absolute; top: 16px; right: 20px; background: none; border: none; font-size: 24px; color: var(--mid); cursor: pointer; line-height: 1; }
+  .modal-close:hover { color: var(--dark); }
+  .modal h3 { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 300; margin-bottom: 8px; }
+  .modal .modal-sub { font-size: 13px; color: var(--mid); font-weight: 300; margin-bottom: 32px; line-height: 1.6; }
+  .form-group { margin-bottom: 20px; }
+  .form-group label { display: block; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--mid); margin-bottom: 8px; }
+  .form-group input,
+  .form-group select,
+  .form-group textarea { width: 100%; padding: 12px 14px; background: var(--cream); border: 1px solid var(--border); font-family: 'Jost', sans-serif; font-size: 14px; font-weight: 300; color: var(--dark); outline: none; transition: border-color 0.3s; appearance: none; -webkit-appearance: none; }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--rose); }
+  .form-group textarea { resize: vertical; min-height: 80px; }
+  .form-submit { width: 100%; padding: 16px; background: var(--dark); color: var(--white); border: none; cursor: pointer; font-family: 'Jost', sans-serif; font-size: 12px; font-weight: 400; letter-spacing: 2.5px; text-transform: uppercase; transition: background 0.3s; margin-top: 8px; }
+  .form-submit:hover { background: #4A3C38; }
+  .form-note { font-size: 11px; color: var(--mid); text-align: center; margin-top: 12px; }
+
+  /* REVEAL */
+  .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.9s ease, transform 0.9s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding-top: 100px; }
+    .hero-image { order: -1; max-width: 360px; margin: 0 auto; }
+    .oferta-grid { grid-template-columns: 1fr; gap: 2px; }
+    .grafik-wrap { grid-template-columns: 1fr; gap: 48px; }
+    .event-inner { grid-template-columns: 1fr; }
+    .about { grid-template-columns: 1fr; }
+    .about-image { max-width: 400px; }
+    .nav-links { display: none; }
+    .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--cream); padding: 20px 6%; gap: 16px; border-bottom: 1px solid var(--border); }
+    .nav-toggle { display: block; }
+    .modal { padding: 36px 24px; }
+  }
+  @media (max-width: 480px) {
+    section { padding: 72px 5%; }
+    .contact-locations { flex-direction: column; gap: 28px; }
+    footer { flex-direction: column; gap: 8px; text-align: center; }
+    .hero-btns { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="nav-name" href="#hero">Dominika Jaenel</a>
+  <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">&#9776;</button>
+  <div class="nav-links">
+    <a href="#oferta">Oferta</a>
+    <a href="#grafik">Grafik</a>
+    <a href="#event">Wydarzenie</a>
+    <a href="#about">O mnie</a>
+    <a href="#contact">Kontakt</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-text">
+    <p class="hero-eyebrow reveal">Wroclaw i Katowice</p>
+    <h1 class="hero-title reveal reveal-delay-1">Dominika<br><em>Jaenel</em></h1>
+    <p class="hero-tagline reveal reveal-delay-2">
+      Kreuję przestrzeń do eksploracji ciała i emocji.<br>
+      Taniec współczesny · Świadomy ruch
+    </p>
+    <div class="hero-btns reveal reveal-delay-3">
+      <button class="btn-dark" onclick="openModal()">Zapisz sie na zajecia</button>
+      <a href="https://calendly.com/{twoj-link}" target="_blank" class="btn-outline">Umow sesje indywidualna</a>
+    </div>
+  </div>
+  <div class="hero-image reveal">
+    <div class="hero-image-wrap">
+      <img src="img/dominika.jpg" alt="Dominika Jaenel - tancerka i instruktorka">
+    </div>
+    <div class="hero-badge">
+      <span class="num">3+</span>
+      <span class="label">Lata praktyki</span>
+    </div>
+  </div>
+</section>
+
+<!-- OFERTA -->
+<section class="oferta" id="oferta">
+  <p class="section-label reveal">Co oferuję</p>
+  <h2 class="section-title reveal">Ruch dla każdego<br>poziomu i potrzeby</h2>
+  <div class="oferta-grid">
+    <div class="oferta-card reveal">
+      <div class="oferta-number">01</div>
+      <h3>Zajecia Grupowe</h3>
+      <p>Regularne zajecia otwarte z tańca współczesnego i świadomego ruchu. Przestrzeń do eksploracji, bez oceniania - dla każdego kto chce poczuć swoje ciało inaczej.</p>
+      <span class="oferta-tag">Wroclaw - tygodniowo</span>
+    </div>
+    <div class="oferta-card reveal reveal-delay-1">
+      <div class="oferta-number">02</div>
+      <h3>Warsztaty</h3>
+      <p>Intensywne spotkania z konkretnym tematem: improwizacja, technika, praca z emocją w ruchu. Organizowane cyklicznie we Wrocławiu i Katowicach.</p>
+      <span class="oferta-tag">Wroclaw i Katowice</span>
+    </div>
+    <div class="oferta-card reveal reveal-delay-2">
+      <div class="oferta-number">03</div>
+      <h3>Sesje Indywidualne</h3>
+      <p>Praca jeden na jeden - dopasowana do Twoich potrzeb, tempa i celów. Godzina, miejsce i czas ustalamy razem.</p>
+      <span class="oferta-tag">Elastyczny grafik</span>
+    </div>
+  </div>
+</section>
+
+<!-- GRAFIK -->
+<section id="grafik">
+  <p class="section-label reveal">Zajecia grupowe</p>
+  <div class="grafik-wrap">
+    <div>
+      <h2 class="section-title reveal">Grafik<br>zajec</h2>
+      <div class="grafik-list reveal">
+        <div class="grafik-item">
+          <span class="grafik-day">Poniedzialek</span>
+          <span class="grafik-time">19:00</span>
+          <span class="grafik-note">Taniec wspolczesny</span>
+        </div>
+        <div class="grafik-item">
+          <span class="grafik-day">Sroda</span>
+          <span class="grafik-time">18:00</span>
+          <span class="grafik-note">Swiadomy ruch</span>
+        </div>
+        <div class="grafik-item">
+          <span class="grafik-day">Czwartek</span>
+          <span class="grafik-time">19:00</span>
+          <span class="grafik-note">Taniec wspolczesny</span>
+        </div>
+        <div class="grafik-item">
+          <span class="grafik-day">Czwartek</span>
+          <span class="grafik-time">20:00</span>
+          <span class="grafik-note">Poziom zaawansowany</span>
+        </div>
+      </div>
+      <p class="reveal" style="margin-top: 24px; font-size: 13px; color: var(--mid); font-weight: 300; line-height: 1.7;">
+        Wpisz tutaj studio i adres Wroclaw<br>
+        Zajecia otwarte, bez wczesniejszych zapisow.
+      </p>
+    </div>
+    <div class="sesje-box reveal">
+      <p class="section-label">Sesje indywidualne</p>
+      <h3>Ruch<br>na Twoich<br>warunkach</h3>
+      <p>Jesli wolisz pracowac indywidualnie lub nie czujesz sie komfortowo w grupie - sesje jeden na jeden to Twoja przestrzen.</p>
+      <ul class="sesje-list">
+        <li>Rozwijanie techniki tańca i płynności ruchu</li>
+        <li>Wzmacnianie ciała i rozciąganie</li>
+        <li>Relaksacja i pogłębianie samoświadomości</li>
+        <li>Praca z osobistą ekspresją i emocją</li>
+      </ul>
+      <a href="https://calendly.com/{twoj-link}" target="_blank" class="sesje-cta">
+        Umow sesje przez Calendly
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- EVENT -->
+<section class="event" id="event">
+  <div class="event-inner">
+    <div class="event-poster reveal">
+      <img src="img/plakat.jpg" alt="Open Workshops Katowice - plakat">
+      <div class="event-date-badge">
+        <span class="day">31</span>
+        <span class="month">Maja 2026</span>
+      </div>
+    </div>
+    <div class="event-details reveal">
+      <p class="section-label">Nadchodzace wydarzenie</p>
+      <h3>Open Workshops<br>Katowice</h3>
+      <p>Intensywny dzien taneczny - 3 style, 3 instruktorki, jeden dzien pelny ruchu i energii. Otwarte dla wszystkich poziomow.</p>
+      <ul class="event-lineup">
+        <li><span class="time">12:00</span><span>Commercial - Gosia Tomczyk</span></li>
+        <li><span class="time">13:40</span><span><span class="highlight">Wspolczesny - Dominika Jaenel</span></span></li>
+        <li><span class="time">15:20</span><span>Sensual Chair Dance - Klaudia Garbala</span></li>
+      </ul>
+      <div class="event-prices">
+        <div class="price-card">
+          <span class="amount">300 zl</span>
+          <span class="type">Full Pass - 3 bloki</span>
+        </div>
+        <div class="price-card">
+          <span class="amount">150 zl</span>
+          <span class="type">One Class - 1 blok</span>
+        </div>
+      </div>
+      <p style="font-size: 12px; color: var(--mid); margin-bottom: 24px;">
+        Katowice, ul. Harcerzy Wrzesnia 5, sala B001-003
+      </p>
+      <a href="#" class="btn-dark">Zapisz sie na event</a>
+    </div>
+  </div>
+</section>
+
+<!-- O MNIE -->
+<section id="about">
+  <div class="about">
+    <div class="about-image reveal">
+      <img src="img/dominika.jpg" alt="Dominika Jaenel">
+    </div>
+    <div class="about-text reveal">
+      <p class="section-label">O mnie</p>
+      <p class="lead">"Taniec to dla mnie przestrzen, gdzie cialo mowi to, czego slowa nie dosiegna."</p>
+      <p>Wpisz tutaj swoje doswiadczenie - skad zaczelas, co Cie uksztaltowalo, ile lat tanczysz. To buduje autorytet i zaufanie u nowych osob ktore trafiaja na Twoja strone.</p>
+      <p>Mozesz tez dodac certyfikaty, szkoly taneczne, festiwale w ktorych uczestniczylat lub projekty artystyczne.</p>
+      <div class="about-placeholder">
+        <p>To pole czeka na Twoj tekst - kilka zdan o sobie wystarczy.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <p class="section-label reveal">Kontakt</p>
+  <h2 class="contact-title reveal">Zacznijmy<br><em>razem</em></h2>
+  <div class="reveal" style="margin-bottom: 32px;">
+    <button class="btn-dark" onclick="openModal()" style="margin: 0 auto; display: inline-flex;">Wyslij wiadomosc</button>
+  </div>
+  <div class="contact-locations reveal">
+    <div class="contact-loc">
+      <span class="city">Wroclaw</span>
+      <span class="sublabel">Zajecia regularne</span>
+    </div>
+    <div class="contact-loc" style="width: 1px; background: rgba(255,255,255,0.1);"></div>
+    <div class="contact-loc">
+      <span class="city">Katowice</span>
+      <span class="sublabel">Warsztaty i eventy</span>
+    </div>
+  </div>
+  <div class="contact-social reveal">
+    <a href="https://instagram.com/d.jaenel" target="_blank" rel="nofollow">Instagram @d.jaenel</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>Dominika Jaenel 2026</span>
+  <span>Wroclaw i Katowice</span>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">&times;</button>
+    <h3>Zapisz sie na zajecia</h3>
+    <p class="modal-sub">Wypelnij formularz, odezwe sie w ciagu 1-2 dni z potwierdzeniem.</p>
+    <form action="https://formspree.io/f/{FORM_ID}" method="POST">
+      <div class="form-group">
+        <label for="name">Imie</label>
+        <input type="text" id="name" name="name" placeholder="Twoje imie" required>
+      </div>
+      <div class="form-group">
+        <label for="contact">Email lub telefon</label>
+        <input type="text" id="contact" name="contact" placeholder="kontakt@email.pl lub +48 000 000 000" required>
+      </div>
+      <div class="form-group">
+        <label for="interest">Co Cie interesuje?</label>
+        <select id="interest" name="interest" required>
+          <option value="" disabled selected>Wybierz opcje</option>
+          <option value="Zajecia grupowe">Zajecia grupowe</option>
+          <option value="Sesja indywidualna">Sesja indywidualna</option>
+          <option value="Warsztat">Warsztat</option>
+          <option value="Open Workshops Katowice 31.05">Open Workshops Katowice 31.05</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="message">Wiadomosc (opcjonalnie)</label>
+        <textarea id="message" name="message" placeholder="Cos o sobie, pytania, uwagi..."></textarea>
+      </div>
+      <button type="submit" class="form-submit">Wyslij zapytanie</button>
+      <p class="form-note">Dane tylko do kontaktu. Nic wiecej.</p>
+    </form>
+  </div>
+</div>
+
+<script>
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  function openModal() {
+    document.getElementById('modalOverlay').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  function handleOverlayClick(e) {
+    if (e.target === document.getElementById('modalOverlay')) closeModal();
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+
+</body>
+</html>
